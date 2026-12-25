@@ -1,0 +1,44 @@
+# Git
+.git
+.gitignore
+.github
+
+# rust / cargo
+services/**/target/
+**/*.rs.bk
+
+# next.js
+/ui/.next/
+/ui/out/
+/ui/build
+
+# UI dependencies
+/ui/node_modules
+/ui/.pnp
+/ui/.pnp.*
+
+# UI testing
+/ui/coverage
+
+# UI misc
+/ui/.DS_Store
+/ui/*.pem
+
+# UI debug
+/ui/.pnpm-debug.log*
+
+# vercel
+/ui/.vercel
+
+# typescript
+/ui/*.tsbuildinfo
+
+# infra & docs
+k8s/
+docs/
+README.md
+LICENSE.md
+
+# env files
+.env*
+!.env.example

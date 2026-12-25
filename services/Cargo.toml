@@ -1,0 +1,9 @@
+[workspace]
+resolver = "3"
+members = [
+  "crates/shared",
+  "crates/gateway",
+  "crates/app",
+]
+
+[workspace.dependencies]

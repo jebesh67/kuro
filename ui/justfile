@@ -1,0 +1,49 @@
+image := 'kuro-ui'
+container := 'kuro-ui'
+
+[private]
+@default:
+  just --list
+
+[group('dev')]
+dev env="local":
+  APP_ENV={{env}} pnpm dev
+
+[group('dev')]
+build:
+  pnpm build
+
+[group('dev')]
+lint:
+  pnpm lint
+
+[group('dev')]
+install:
+  pnpm install
+
+[group('docker')]
+docker-build:
+  docker build -f "$REPO_ROOT/docker/ui.Dockerfile" \
+    --build-arg NODE_VERSION="$NODE_VERSION" \
+    --build-arg PNPM_VERSION="$PNPM_VERSION" \
+    -t {{image}} "$REPO_ROOT"
+
+[group('docker')]
+docker-run port="3000" env="production":
+  docker run -d --rm \
+    -p "{{port}}:3000" \
+    -e APP_ENV="{{env}}" \
+    --name {{container}} \
+    {{image}}
+
+[group('docker')]
+docker-stop:
+  docker stop {{container}}
+
+[group('docker')]
+docker-logs:
+  docker logs -f {{container}}
+
+[group('docker')]
+docker-shell:
+  docker exec -it {{container}} bash
