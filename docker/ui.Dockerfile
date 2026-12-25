@@ -4,10 +4,11 @@ FROM node:${NODE_VERSION}-bookworm-slim AS builder
 SHELL ["/bin/bash", "-euo", "pipefail", "-c"]
 WORKDIR /app
 
+RUN npm i -g corepack && corepack enable
+
 ARG PNPM_VERSION=undefined
 RUN : "${NODE_VERSION:?NODE_VERSION build arg is required}" \
     && : "${PNPM_VERSION:?PNPM_VERSION build arg is required}" \
-    && corepack enable \
     && corepack prepare "pnpm@${PNPM_VERSION}" --activate
 
 COPY ui/package.json ui/pnpm-lock.yaml ./
