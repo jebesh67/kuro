@@ -1,6 +1,5 @@
 # rust / cargo
-/services/target/
-target/
+services/**/target/
 **/*.rs.bk
 
 # next.js

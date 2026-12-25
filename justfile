@@ -2,7 +2,6 @@ export REPO_ROOT := justfile_directory()
 
 # Export tool-versions
 export RUST_VERSION := `awk '/^rust / {print $2}' .tool-versions`
-export CARGO_VERSION := `awk '/^cargo / {print $2}' .tool-versions`
 export NODE_VERSION := `awk '/^nodejs / {print $2}' .tool-versions`
 export PNPM_VERSION := `awk '/^pnpm / {print $2}' .tool-versions`
 
@@ -17,6 +16,5 @@ mod gateway 'services/crates/gateway/justfile'
 [group('info')]
 @tool-versions:
   echo "Rust: $RUST_VERSION"
-  echo "Cargo: $CARGO_VERSION"
   echo "node: $NODE_VERSION"
   echo "pnpm: $PNPM_VERSION"
